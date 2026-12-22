@@ -1,0 +1,19 @@
+<div id="slcp-picker-overlay" class="slcp-modal-overlay" style="display:none">
+    <div class="slcp-modal slcp-picker-box">
+        <div class="slcp-modal-header slcp-picker-header">
+            <span style="display:flex;align-items:center;gap:8px;color:var(--slcp-accent)">${I.pick}<span style="color:var(--slcp-text);font-size:13px;font-weight:600">Pick Context Messages</span></span>
+            <div class="slcp-picker-header-actions">
+                <span class="slcp-picker-count" id="slcp-picker-count">0 selected</span>
+                <button class="slcp-action-btn" id="slcp-picker-all">All</button>
+                <button class="slcp-action-btn" id="slcp-picker-invert">Invert</button>
+                <button class="slcp-hbtn slcp-hbtn-close" id="slcp-picker-close">${I.x}</button>
+            </div>
+        </div>
+        <div class="slcp-picker-hint">Shift+Click: Range · Ctrl: Same Sender · Alt: Opposite Sender · Selection sets Ctx depth</div>
+        <div class="slcp-modal-body slcp-picker-body" id="slcp-picker-body"></div>
+        <div class="slcp-modal-footer" style="justify-content:space-between;gap:8px">
+            <button class="slcp-action-btn" id="slcp-picker-clear">Clear Selection</button>
+            <button class="slcp-action-btn slcp-picker-apply-btn" id="slcp-picker-apply">${I.check} Apply</button>
+        </div>
+    </div>
+</div>

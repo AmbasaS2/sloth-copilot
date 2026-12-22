@@ -1,0 +1,122 @@
+<div id="slcp-lb-overlay" class="slcp-lb-overlay" style="display:none">
+    <div class="slcp-lb-panel">
+        <div class="slcp-lb-header">
+            <div class="slcp-lb-header-left">
+                <span class="slcp-lb-title-icon">${I.book}</span>
+                <span class="slcp-lb-title">Lorebook Manager</span>
+            </div>
+            <div class="slcp-lb-header-center">
+                <div class="slcp-lb-search-wrap">
+                    ${I.search}
+                    <input type="text" id="slcp-lb-search" class="slcp-lb-search" placeholder="Search entries by name, keys, content…">
+                </div>
+            </div>
+            <div class="slcp-lb-header-right">
+                <button class="slcp-hbtn slcp-hbtn-close" id="slcp-lb-close">${I.x}</button>
+            </div>
+        </div>
+
+        <div class="slcp-lb-body">
+            <div class="slcp-lb-sidebar">
+                <div class="slcp-lb-sidebar-header">
+                    <span class="slcp-lb-sidebar-title">Lorebooks</span>
+                    <button class="slcp-tbtn" id="slcp-lb-refresh" title="Refresh list">${I.refresh}</button>
+                </div>
+                <div class="slcp-lb-book-list" id="slcp-lb-book-list">
+                    <div class="slcp-lb-loading">Loading…</div>
+                </div>
+                <div class="slcp-lb-sidebar-legend">
+                    <span class="slcp-lb-legend-item"><span class="slcp-lb-src-badge slcp-lb-src-global">G</span> Global</span>
+                    <span class="slcp-lb-legend-item"><span class="slcp-lb-src-badge slcp-lb-src-character">C</span> Char</span>
+                    <span class="slcp-lb-legend-item"><span class="slcp-lb-src-badge slcp-lb-src-chat">Ch</span> Chat</span>
+                    <span class="slcp-lb-legend-item"><span class="slcp-lb-src-badge slcp-lb-src-persona">P</span> Persona</span>
+                </div>
+            </div>
+
+            <div class="slcp-lb-main">
+                <div class="slcp-lb-main-toolbar">
+                    <span class="slcp-lb-entries-label" id="slcp-lb-entries-label">Select a lorebook</span>
+                    <div class="slcp-lb-main-actions" id="slcp-lb-main-actions" style="display:none">
+                        <button class="slcp-lb-bulk-btn" id="slcp-lb-enable-all">Force All On</button>
+                        <button class="slcp-lb-bulk-btn" id="slcp-lb-disable-all">Force All Off</button>
+                        <button class="slcp-lb-bulk-btn" id="slcp-lb-reset-overrides">Reset All</button>
+                        <button class="slcp-lb-bulk-btn slcp-lb-add-btn" id="slcp-lb-add-entry">${I.plus} New Entry</button>
+                    </div>
+                </div>
+                <div class="slcp-lb-ctx-legend" id="slcp-lb-ctx-legend" style="display:none">
+                    <span class="slcp-lb-ctx-legend-item"><span class="slcp-lb-ind-demo slcp-lb-ind-in-ctx"></span>In context</span>
+                    <span class="slcp-lb-ctx-legend-item"><span class="slcp-lb-ind-demo forced-on"></span>Force On</span>
+                    <span class="slcp-lb-ctx-legend-item"><span class="slcp-lb-ind-demo forced-off"></span>Force Off</span>
+                    <span class="slcp-lb-ctx-legend-item"><span class="slcp-lb-ind-demo slcp-lb-ind-demo-disabled"></span>Disabled</span>
+                    <span class="slcp-lb-ctx-legend-item"><span class="slcp-lb-ind-demo"></span>Default</span>
+                </div>
+                <div class="slcp-lb-entries-container">
+                    <div class="slcp-lb-entries" id="slcp-lb-entries">
+                        <div class="slcp-lb-empty-state"><div class="slcp-empty-icon">${I.book}</div><div>Select a lorebook to view its entries</div></div>
+                    </div>
+                    <div class="slcp-lb-entry-detail" id="slcp-lb-entry-detail" style="display:none">
+                        <div class="slcp-lb-detail-header">
+                            <button class="slcp-lb-back-btn" id="slcp-lb-back">← Back</button>
+                            <span class="slcp-lb-detail-title" id="slcp-lb-detail-title">Entry</span>
+                            <div class="slcp-lb-detail-actions">
+                                <button class="slcp-lb-detail-btn" id="slcp-lb-detail-copy" title="Copy content">${I.copy}</button>
+                                <button class="slcp-lb-detail-btn slcp-lb-detail-save-btn" id="slcp-lb-detail-save" title="Save">${I.check} Save</button>
+                                <button class="slcp-lb-detail-btn slcp-lb-detail-danger" id="slcp-lb-detail-delete" title="Delete entry">${I.trash}</button>
+                            </div>
+                        </div>
+                        <div class="slcp-lb-detail-body">
+                            <div class="slcp-lb-detail-row">
+                                <label class="slcp-lb-detail-label">Name / Comment</label>
+                                <input type="text" class="slcp-lb-detail-input" id="slcp-lb-detail-name" placeholder="Entry name">
+                            </div>
+                            <div class="slcp-lb-detail-row">
+                                <label class="slcp-lb-detail-label">Trigger Keys <span class="slcp-lb-label-hint">(comma-separated)</span></label>
+                                <input type="text" class="slcp-lb-detail-input" id="slcp-lb-detail-triggers" placeholder="keyword1, keyword2, /regex/i">
+                            </div>
+                            <div class="slcp-lb-detail-row slcp-lb-detail-row-grow">
+                                <label class="slcp-lb-detail-label">Content</label>
+                                <textarea class="slcp-lb-detail-textarea" id="slcp-lb-detail-content" placeholder="Entry content…"></textarea>
+                            </div>
+                            <div class="slcp-lb-detail-meta-row">
+                                <div class="slcp-lb-detail-meta-item">
+                                    <span class="slcp-lb-detail-label">Lorebook Status</span>
+                                    <div class="slcp-lb-detail-status" id="slcp-lb-detail-lb-status" title="Click to toggle in lorebook">Enabled</div>
+                                </div>
+                                <div class="slcp-lb-detail-meta-item">
+                                    <span class="slcp-lb-detail-label">Copilot Context Injection</span>
+                                    <div style="display:flex;flex-direction:column;gap:4px">
+                                        <div class="slcp-lb-detail-injection">
+                                            <button class="slcp-lb-inj-btn" data-val="default" id="slcp-lb-inj-default">Default</button>
+                                            <button class="slcp-lb-inj-btn" data-val="true" id="slcp-lb-inj-force-on">Force On</button>
+                                            <button class="slcp-lb-inj-btn" data-val="false" id="slcp-lb-inj-force-off">Force Off</button>
+                                        </div>
+                                        <span class="slcp-lb-inj-hint" id="slcp-lb-inj-hint"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slcp-lb-footer">
+            <span class="slcp-lb-footer-info" id="slcp-lb-footer-info"></span>
+            <span class="slcp-lb-footer-ctx" id="slcp-lb-footer-ctx"></span>
+        </div>
+    </div>
+</div>
+
+<div id="slcp-diff-modal" class="slcp-modal-overlay" style="display:none">
+    <div class="slcp-modal slcp-diff-modal-box">
+        <div class="slcp-modal-header">
+            <span class="slcp-diff-modal-title">${I.edit} Diff View</span>
+            <button class="slcp-hbtn slcp-hbtn-close" id="slcp-diff-close">${I.x}</button>
+        </div>
+        <div class="slcp-modal-tabs">
+            <button class="slcp-modal-tab active" data-diff-tab="split">Split</button>
+            <button class="slcp-modal-tab" data-diff-tab="unified">Unified</button>
+        </div>
+        <div class="slcp-modal-body slcp-diff-body" id="slcp-diff-body"></div>
+    </div>
+</div>

@@ -1,0 +1,760 @@
+<div id="slcp-settings-overlay" class="slcp-settings-overlay" style="display:none">
+  <div class="slcp-settings-panel">
+
+    <div class="slcp-sp-header">
+      <div class="slcp-sp-header-top">
+        <div class="slcp-sp-header-left">
+          <span class="slcp-sp-header-icon" aria-hidden="true">${I.gear}</span>
+          <span class="slcp-sp-title">Settings</span>
+        </div>
+        <div class="slcp-sp-header-right">
+          <div class="slcp-sp-search-wrap">
+            <span class="slcp-sp-search-icon" aria-hidden="true">${I.search}</span>
+            <input type="search" id="slcp-sp-search" class="slcp-sp-search-input" placeholder="Search settings..." aria-label="Search settings" autocomplete="off">
+            <button type="button" id="slcp-sp-search-clear" class="slcp-sp-search-clear" title="Clear search" aria-label="Clear search" hidden>${I.x}</button>
+          </div>
+          <button type="button" class="slcp-sp-close-btn" id="slcp-sp-close" title="Close settings" aria-label="Close settings">${I.x}</button>
+        </div>
+      </div>
+      <div class="slcp-sp-tabs" role="tablist" aria-label="Settings sections">
+        <button type="button" class="slcp-sp-tab active" role="tab" aria-selected="true" data-sptab="global">
+          <svg class="slcp-sp-tab-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>AI basics</span>
+        </button>
+        <button type="button" class="slcp-sp-tab" role="tab" aria-selected="false" data-sptab="appearance">
+          <i class="fa-solid fa-palette slcp-sp-tab-icon" aria-hidden="true"></i><span>Appearance settings</span>
+        </button>
+        <button type="button" class="slcp-sp-tab" role="tab" aria-selected="false" data-sptab="prompts">
+          <svg class="slcp-sp-tab-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span>Quick Prompts</span>
+        </button>
+        <button type="button" class="slcp-sp-tab" role="tab" aria-selected="false" data-sptab="session">
+          <svg class="slcp-sp-tab-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Current conversation</span>
+          <span class="slcp-sp-override-dot" id="slcp-sp-override-dot" style="display:none" title="Session overrides active"></span>
+        </button>
+        <button type="button" class="slcp-sp-tab" role="tab" aria-selected="false" data-sptab="memory">
+          <svg class="slcp-sp-tab-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.54"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.54"/></svg>
+          <span>Memory</span>
+          <span class="slcp-sp-memory-dot" id="slcp-sp-memory-dot" style="display:none" title="Memory active"></span>
+        </button>
+        <button type="button" class="slcp-sp-tab" role="tab" aria-selected="false" data-sptab="tools">
+          <svg class="slcp-sp-tab-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          <span>Tools</span>
+        </button>
+        <button type="button" class="slcp-sp-tab" role="tab" aria-selected="false" data-sptab="stats">
+          <svg class="slcp-sp-tab-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Usage</span>
+        </button>
+        <button type="button" class="slcp-sp-tab" role="tab" aria-selected="false" data-sptab="about">
+          <svg class="slcp-sp-tab-icon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>Manage</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="slcp-sp-body">
+
+      <!-- ══ GLOBAL TAB ══ -->
+      <div class="slcp-sp-tab-pane" id="slcp-sp-pane-global">
+
+        <div class="slcp-sp-group" id="slcp-sloth-persona-settings">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-user"></i> Copilot personality</div>
+          <p class="slcp-sp-hint slcp-group-intro">Choose the speaking style and personality of Copilot.</p>
+          <label class="slcp-sp-field"><span class="slcp-sp-label">Personality presets</span><select class="slcp-sp-select" data-slcp-persona-presets></select></label>
+          <div class="slcp-sp-hint slcp-persona-description" data-slcp-persona-description></div>
+          <details class="slcp-sloth-detail" data-slcp-persona-editor>
+            <summary>Customize personality</summary>
+          <label class="slcp-sp-field"><span class="slcp-sp-label">Copilot name</span><input type="text" class="slcp-sp-input" data-slcp-persona-field="name" maxlength="80"></label>
+          <label class="slcp-sp-field"><span class="slcp-sp-label">Personality and speaking style</span><textarea class="slcp-sp-textarea" data-slcp-persona-field="personality" rows="5" maxlength="4000"></textarea></label>
+          <div class="slcp-sp-row" style="flex-wrap:wrap">
+            <button type="button" class="slcp-action-btn" data-slcp-persona-action="apply">Apply personality</button>
+            <button type="button" class="slcp-action-btn" data-slcp-persona-action="save">Save personality preset</button>
+            <button type="button" class="slcp-action-btn" data-slcp-persona-action="delete">Delete preset</button>
+            <button type="button" class="slcp-action-btn" data-slcp-persona-action="reset">Restore default personality</button>
+          </div>
+          </details>
+          <details class="slcp-sloth-detail" data-slcp-persona-profile>
+            <summary>My information</summary>
+            <p class="slcp-sp-hint">Your actual user information is shared across Copilot personalities, independent of your RP persona.</p>
+          <label class="slcp-sp-field"><span class="slcp-sp-label">Name to call you</span><input type="text" class="slcp-sp-input" data-slcp-persona-field="humanName" maxlength="80" placeholder="Optional"></label>
+          <label class="slcp-sp-field"><span class="slcp-sp-label">About the real user (optional)</span><textarea class="slcp-sp-textarea" data-slcp-persona-field="humanInfo" rows="3" maxlength="4000" placeholder="Preferences, creative interests, and conversation style. Not your RP persona."></textarea></label>
+            <button type="button" class="slcp-action-btn" data-slcp-persona-action="apply-profile">Save my information</button>
+          </details>
+          <div class="slcp-sp-hint" data-slcp-persona-status role="status" aria-live="polite"></div>
+        </div>
+
+        
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-sliders"></i> Enable and language</div>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-enabled"><span>Enable ST-Copilot</span></label>
+  <label class="slcp-sloth-language"><span>Interface language</span><select data-slcp-sloth-setting="slothLanguage" class="text_pole slcp-sp-select"><option value="auto">Follow SillyTavern</option><option value="ko">한국어</option><option value="en">English</option></select></label>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-icon-persistent"><span>Always show floating icon</span></label>
+          <div class="slcp-sp-field" style="margin-top:8px">
+            <label class="slcp-sp-label">Window Opacity</label>
+            <div class="slcp-sp-row">
+              <input type="range" class="slcp-slider" id="slcp-sp-opacity-slider" min="20" max="100" style="flex:1">
+              <span id="slcp-sp-opacity-val" style="min-width:32px;text-align:right;font-size:11px;color:var(--slcp-accent)">95%</span>
+            </div>
+          </div>
+          <details class="slcp-sloth-detail"><summary>Advanced display options</summary>
+  <label class="slcp-sloth-option" title="Show Copilot pin buttons in the main roleplay chat."><input type="checkbox" data-slcp-sloth-setting="slothRoleplayPins"><span>Show roleplay pin buttons<small class="slcp-option-note">Show Copilot pin buttons in the main roleplay chat.</small></span></label>
+  <label class="slcp-sloth-option" title="Assemble the full context for a more accurate token estimate. Off uses a lightweight estimate."><input type="checkbox" data-slcp-sloth-setting="slothExactTokenCount"><span>Detailed token estimate (slower)<small class="slcp-option-note">Assemble the full context for a more accurate token estimate. Off uses a lightweight estimate.</small></span></label>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-wobble-window"><span>Wobbly window drag <span class="slcp-sp-hint">(jelly physics on move)</span></span></label>
+          <label class="slcp-sp-check" title="Disables heavy visual effects like blur, advanced shadows, and 3D animations to save CPU on low-end devices."><input type="checkbox" id="slcp-sp-perf-mode"><span>Low Performance Mode (Save CPU)<small class="slcp-option-note">Disables heavy visual effects like blur, advanced shadows, and 3D animations to save CPU on low-end devices.</small></span></label>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-changelog-auto"><span>Show changelog on update</span></label>
+          </details>
+          <div class="slcp-sloth-button-row">
+          <button class="slcp-action-btn" id="slcp-sp-open-changelog" style="margin-top:4px;align-self:flex-start">${I.starFill}<span>What's New</span></button>
+          <button type="button" class="slcp-action-btn slcp-start-tutorial" style="margin-top:4px;align-self:flex-start"><i class="fa-solid fa-compass"></i><span>Start tutorial</span></button>
+          </div>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-keyboard"></i> Shortcuts</div>
+          <p class="slcp-sp-hint slcp-group-intro">Choose which keyboard shortcuts Copilot responds to.</p>
+          <div class="slcp-sp-row" style="gap:8px;margin-bottom:6px">
+            <label class="slcp-sp-check" style="flex:0 0 120px"><input type="checkbox" id="slcp-sp-hotkey-enabled"><span>Toggle Window</span></label>
+            <input type="text" class="slcp-sp-input" id="slcp-sp-hotkey" placeholder="Alt+Shift+C" style="flex:1">
+          </div>
+          <div class="slcp-sp-row" style="gap:8px;margin-bottom:6px">
+            <label class="slcp-sp-check" style="flex:0 0 120px"><input type="checkbox" id="slcp-sp-search-hotkey-enabled"><span>Chat Search</span></label>
+            <input type="text" class="slcp-sp-input" id="slcp-sp-search-hotkey" placeholder="Ctrl+F" style="flex:1">
+          </div>
+          <div class="slcp-sp-row" style="gap:8px;margin-bottom:6px">
+            <label class="slcp-sp-check" style="flex:0 0 120px"><input type="checkbox" id="slcp-sp-palette-hotkey-enabled"><span>Command Palette</span></label>
+            <input type="text" class="slcp-sp-input" id="slcp-sp-palette-hotkey" placeholder="Alt+Shift+P" style="flex:1">
+        </div>
+        <div class="slcp-sp-row" style="gap:8px">
+            <label class="slcp-sp-check" style="flex:0 0 120px"><input type="checkbox" id="slcp-sp-ghost-hotkey-enabled"><span>Ghost Mode</span></label>
+            <input type="text" class="slcp-sp-input" id="slcp-sp-ghost-hotkey" placeholder="Alt+Shift+G" style="flex:1">
+          </div>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-volume-high"></i> Completion Sound</div>
+          <p class="slcp-sp-hint slcp-group-intro">Choose a sound to play when the AI finishes responding.</p>
+          <div id="slcp-sp-sound-settings"></div>
+          <label class="slcp-sp-check" style="margin-top:6px"><input type="checkbox" id="slcp-sp-sound-unfocused"><span>Only play when window is not focused</span></label>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-ghost"></i> Ghost Mode</div>
+          <p class="slcp-sp-hint slcp-group-intro">Make the window transparent and let clicks pass through to the roleplay.</p>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-label">Ghost Opacity <span class="slcp-sp-hint">(window becomes transparent + click-through)</span></label>
+            <div class="slcp-sp-row">
+              <input type="range" class="slcp-slider" id="slcp-sp-ghost-opacity" min="15" max="50" style="flex:1">
+              <span id="slcp-sp-ghost-opacity-val" style="min-width:32px;text-align:right;font-size:11px;color:var(--slcp-accent)">15%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-bookmark"></i> AI settings profiles</div>
+          <p class="slcp-sp-hint slcp-group-intro">Save settings as a reusable profile for different characters or chats.</p>
+          <p class="slcp-sp-hint slcp-group-intro">Save and reuse a set of Copilot settings.</p>
+          <div class="slcp-profile-bar">
+            <select id="slcp-sp-profile-select"></select>
+            <button class="slcp-profile-icon-btn" id="slcp-sp-profile-save" title="Save to profile"><i class="fa-solid fa-floppy-disk"></i></button>
+            <button class="slcp-profile-icon-btn" id="slcp-sp-profile-create" title="New profile"><i class="fa-solid fa-plus"></i></button>
+            <button class="slcp-profile-icon-btn" id="slcp-sp-profile-duplicate" title="Duplicate profile"><i class="fa-solid fa-copy"></i></button>
+            <button class="slcp-profile-icon-btn" id="slcp-sp-profile-rename" title="Rename"><i class="fa-solid fa-pen"></i></button>
+            <button class="slcp-profile-icon-btn danger" id="slcp-sp-profile-delete" title="Delete"><i class="fa-solid fa-trash"></i></button>
+          </div>
+          <div class="slcp-binding-row" id="slcp-sp-binding-section" style="display:none">
+            <span class="slcp-binding-label">Auto-load for:</span>
+            <button class="slcp-bind-btn" id="slcp-sp-bind-char"><i class="fa-solid fa-user"></i> Character</button>
+            <button class="slcp-bind-btn" id="slcp-sp-bind-chat"><i class="fa-solid fa-comments"></i> Chat</button>
+          </div>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-plug"></i> Connection</div>
+          <p class="slcp-sp-hint slcp-group-intro">Choose the model Copilot uses to answer.</p>
+          <select class="slcp-sp-select" id="slcp-sp-conn-source">
+            <option value="default">Use Current API</option>
+            <option value="profile">Use Specific Profile</option>
+            <option value="custom">Custom Endpoint</option>
+          </select>
+          <div class="slcp-sp-field" id="slcp-sp-global-profile-group" style="display:none; margin-top:6px">
+            <label class="slcp-sp-label">Connection Profile</label>
+            <select class="slcp-sp-select" id="slcp-sp-conn-profile">
+              <option value="">-- Select Profile --</option>
+            </select>
+          </div>
+          <div id="slcp-sp-custom-profile-group" style="display:none; margin-top:6px">
+            <div class="slcp-sp-field" style="margin-bottom:4px">
+              <label class="slcp-sp-label">Endpoint URL</label>
+              <input type="text" class="slcp-sp-input" id="slcp-sp-custom-url" placeholder="http://localhost:5000/v1">
+            </div>
+            <div class="slcp-sp-field" style="margin-bottom:4px">
+              <label class="slcp-sp-label">API Key (optional)</label>
+              <input type="password" class="slcp-sp-input" id="slcp-sp-custom-key" placeholder="sk-...">
+            </div>
+            <div class="slcp-sp-field">
+              <label class="slcp-sp-label">Model Name</label>
+              <input type="text" class="slcp-sp-input" id="slcp-sp-custom-model" placeholder="e.g. llama3">
+            </div>
+          </div>
+          <div class="slcp-sp-field" style="margin-top:4px">
+            <label class="slcp-sp-label">Max Response Tokens</label>
+            <input type="number" class="slcp-sp-input" id="slcp-sp-max-tokens" placeholder="2048" min="64" max="32768">
+          </div>
+          <div class="slcp-sp-field" style="margin-top:4px">
+            <label class="slcp-sp-label">Streaming</label>
+            <div style="display:flex;gap:4px">
+              <button class="slcp-action-btn slcp-stream-btn" data-stream="auto" id="slcp-sp-stream-auto">Auto</button>
+              <button class="slcp-action-btn slcp-stream-btn" data-stream="on" id="slcp-sp-stream-on">Force On</button>
+              <button class="slcp-action-btn slcp-stream-btn" data-stream="off" id="slcp-sp-stream-off">Force Off</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-box-archive"></i> AI reference material</div>
+          <p class="slcp-sp-hint slcp-group-intro">Choose which roleplay information Copilot receives.</p>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-include-persona"><span>Include User Persona</span></label>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-auto-expand-macros"><span>Auto-expand macros in user input</span></label>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-include-hidden-msgs"><span>Include hidden messages in context</span></label>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-include-alt-swipes"><span>Include alternate swipes of the last message</span></label>
+          <div class="slcp-sp-field" id="slcp-sp-context-acknowledgement" style="margin-top:8px">
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-context-ack-enabled"><span>Send a context acknowledgement</span></label>
+            <label class="slcp-sp-label" for="slcp-sp-context-ack-text">Acknowledgement text</label>
+            <textarea class="slcp-sp-textarea" id="slcp-sp-context-ack-text" rows="2" aria-describedby="slcp-sp-context-ack-hint"></textarea>
+            <div class="slcp-sp-hint" id="slcp-sp-context-ack-hint">Sent as an assistant message after roleplay context. Leave blank to omit it. Global settings can be saved in a configuration profile.</div>
+            <button type="button" class="slcp-action-btn" id="slcp-sp-reset-context-ack">${I.refresh}<span>Restore default text</span></button>
+          </div>
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:5px">
+            <div class="slcp-sp-label" style="margin-bottom:2px">Character fields sent to AI context</div>
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ce-tags"><span>Tags</span></label>
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ce-description"><span>Description</span></label>
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ce-personality"><span>Personality</span></label>
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ce-scenario"><span>Scenario</span></label>
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ce-first-mes"><span>First Message</span></label>
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ce-mes-example"><span>Example Dialogue</span></label>
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ce-authors-note"><span>Author's Note</span></label>
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ce-creator-notes"><span>Creator's Notes</span></label>
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ce-system-prompt"><span>Main Prompt Override</span></label>
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ce-post-history"><span>Post-History Instructions</span></label>
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ce-alt-greetings"><span>Alternate Greetings <span class="slcp-sp-hint">(off by default — can be large)</span></span></label>
+            <div id="slcp-sp-ce-alt-greetings-picker" style="display:none;margin-top:4px"></div>
+          </div>
+          <div class="slcp-sp-field" style="margin-top:8px">
+            <label class="slcp-sp-label">Main Chat Depth</label>
+            <div class="slcp-sp-row">
+              <input type="range" class="slcp-slider" id="slcp-sp-depth-slider" min="0" max="100" style="flex:1">
+              <span class="slcp-depth-val" id="slcp-sp-depth-val" style="cursor:default">15</span>
+            </div>
+          </div>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-label">Session History Limit</label>
+            <input type="number" class="slcp-sp-input" id="slcp-sp-history-limit" placeholder="50" min="1" max="500">
+          </div>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-label">Reasoning Trim Strings <span class="slcp-sp-hint">(one per line)</span></label>
+            <textarea class="slcp-sp-textarea" id="slcp-sp-reasoning-trim" rows="2" placeholder="<think></think>"></textarea>
+          </div>
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:5px">
+            <div class="slcp-sp-label" style="margin-bottom:2px">Third-party Extension Support</div>
+            <label class="slcp-sp-check" title="Use ST-Regex Extension to apply regex scripts to context"><input type="checkbox" id="slcp-sp-apply-regex"><span>Apply Regex to context</span></label>
+            <label class="slcp-sp-check" title="Inject the active Summaryception summary into Copilot context and exclude ghosted (summarized) messages"><input type="checkbox" id="slcp-sp-include-summaryception"><span>Summaryception integration</span></label>
+            <label class="slcp-sp-check" title="Use active Aspect: Evolutia alter ego for character description and user persona"><input type="checkbox" id="slcp-sp-use-aspect-evolutia"><span>Aspect: Evolutia integration</span></label>
+          </div>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-message"></i> System Prompt</div>
+          <p class="slcp-sp-hint slcp-group-intro">The basic instructions Copilot follows. You can normally leave the default unchanged.</p>
+          <textarea class="slcp-sp-textarea slcp-sp-textarea-lg" id="slcp-sp-sysprompt" rows="7"></textarea>
+          <button class="slcp-action-btn" id="slcp-sp-reset-prompt" style="margin-top:6px">${I.refresh}<span>Reset to Default</span></button>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-user-pen"></i> Character editing permission</div>
+          <p class="slcp-sp-hint slcp-group-intro">Allow Copilot to propose changes to character cards. The instructions below control how it writes those changes.</p>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-char-edit-enabled"><span>Enable AI character card editing</span></label>
+          <details class="slcp-sloth-detail slcp-advanced-prompt"><summary>Advanced prompt instructions</summary>
+<div class="slcp-sp-field" style="margin-top:6px">
+            <label class="slcp-sp-label">AI Edit Prompt <span class="slcp-sp-hint">macros: &#123;&#123;char_edit_fields&#125;&#125;, &#123;&#123;char_edit_format&#125;&#125;, &#123;&#123;char_create_format&#125;&#125;</span></label>
+            <textarea class="slcp-sp-textarea" id="slcp-sp-char-edit-prompt" rows="5" style="font-family:monospace;font-size:11px"></textarea>
+            <button class="slcp-action-btn" id="slcp-sp-reset-char-edit-prompt" style="margin-top:4px">${I.refresh}<span>Reset to Default</span></button>
+          </div>
+          </details>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-book"></i> Lorebook reading and editing</div>
+          <p class="slcp-sp-hint slcp-group-intro">Allow Copilot to propose lorebook edits. Keyword matching controls which entries it reads automatically.</p>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-lb-ai-enabled"><span>Enable AI Lorebook Editing</span></label>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-lb-auto-kw"><span>Auto-Keywords <span class="slcp-sp-hint">(inject entries matching chat keywords)</span></span></label>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-label">Main chat keytriggers scan depth</label>
+            <input type="number" class="slcp-sp-input" id="slcp-sp-lb-st-scan-depth" placeholder="5" min="0" max="200">
+          </div>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-label">Copilot keytriggers scan depth</label>
+            <input type="number" class="slcp-sp-input" id="slcp-sp-lb-copilot-scan-depth" placeholder="6" min="0" max="200">
+          </div>
+          <details class="slcp-sloth-detail slcp-advanced-prompt"><summary>Advanced prompt instructions</summary>
+<div class="slcp-sp-field">
+            <label class="slcp-sp-label">AI Edit Prompt <span class="slcp-sp-hint">macros: &#123;&#123;lorebook_output&#125;&#125;, &#123;&#123;active_lorebooks&#125;&#125;</span></label>
+            <textarea class="slcp-sp-textarea" id="slcp-sp-lb-manage-prompt" rows="4" style="font-family:monospace;font-size:11px"></textarea>
+            <button class="slcp-action-btn" id="slcp-sp-reset-lb-prompt" style="margin-top:4px">${I.refresh}<span>Reset to Default</span></button>
+          </div>
+          </details>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-comments"></i> Chat editing permission</div>
+          <p class="slcp-sp-hint slcp-group-intro">Allow Copilot to propose edits to the roleplay messages.</p>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-chat-edit-enabled"><span>Enable AI Chat Message Editing</span></label>
+          <details class="slcp-sloth-detail slcp-advanced-prompt"><summary>Advanced prompt instructions</summary>
+<div class="slcp-sp-field" style="margin-top:6px">
+            <label class="slcp-sp-label">AI Edit Prompt <span class="slcp-sp-hint">macros: &#123;&#123;chat_edit_format&#125;&#125;, &#123;&#123;active_chat_ids&#125;&#125;</span></label>
+            <textarea class="slcp-sp-textarea" id="slcp-sp-chat-edit-prompt" rows="5" style="font-family:monospace;font-size:11px"></textarea>
+            <button class="slcp-action-btn" id="slcp-sp-reset-chat-edit-prompt" style="margin-top:4px">${I.refresh}<span>Reset to Default</span></button>
+          </div>
+          </details>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-layer-group"></i> Preset reading and editing</div>
+          <p class="slcp-sp-hint slcp-group-intro">Allow Copilot to view or propose edits to the SillyTavern preset prompts.</p>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-import-default"><span>Include SillyTavern preset prompts in Copilot context</span></label>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-native-proposals"><span>Enable AI prompt editing</span></label>
+          <details class="slcp-sloth-detail slcp-advanced-prompt"><summary>Advanced prompt instructions</summary>
+<label class="slcp-sp-label" for="slcp-sp-proposal-guidance">Prompt editing instructions <span class="slcp-sp-hint">macros: &#123;&#123;active_prompts_names&#125;&#125;, &#123;&#123;prompt_edit_format&#125;&#125;</span></label>
+          <textarea id="slcp-sp-proposal-guidance" rows="10" class="slcp-sp-textarea"></textarea>
+          <button type="button" class="slcp-action-btn" id="slcp-sp-reset-prompt-editing">Reset to Default</button>
+          </details>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-ellipsis"></i> Message selection and attachments</div>
+          <p class="slcp-sp-hint slcp-group-intro">Rarely used settings for message previews and image attachments.</p>
+
+          <!-- Background -->
+          <div class="slcp-sp-group">
+            <div class="slcp-sp-group-title"><i class="fa-solid fa-image"></i> Window Background</div>
+          <p class="slcp-sp-hint slcp-group-intro">Optionally set a background image or video for the Copilot window.</p>
+            <div id="slcp-sp-bg-settings"></div>
+          </div>
+
+          <!-- Context Message Picker -->
+          <div class="slcp-sp-label" style="margin-bottom:4px;color:var(--slcp-text)">Context Message Picker</div>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-label">Preview: first N lines</label>
+            <input type="number" class="slcp-sp-input" id="slcp-sp-picker-lines" min="1" max="20" placeholder="1">
+          </div>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-label">Preview: last N lines (0 = off)</label>
+            <input type="number" class="slcp-sp-input" id="slcp-sp-picker-last-lines" min="0" max="20" placeholder="0">
+          </div>
+          <div style="height:1px;background:rgba(255,255,255,0.06);margin:8px 0"></div>
+
+          <!-- File Attachments -->
+          <div class="slcp-sp-label" style="margin-bottom:4px;color:var(--slcp-text)">File Attachments</div>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-label">Image Analysis Mode</label>
+            <select class="slcp-sp-select" id="slcp-sp-image-mode">
+              <option value="direct">Direct (send to current API)</option>
+              <option value="caption">Caption (use Image Captioning extension)</option>
+            </select>
+          </div>
+        </div>
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-palette"></i> Interface Theme</div>
+          <label class="slcp-sp-check"><input type="checkbox" data-slcp-sloth-setting="slothThemeSync"><span>Follow SillyTavern theme</span></label>
+          <div id="slcp-sp-theme-section"></div>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-database"></i> Data management</div>
+          <div data-slcp-storage-controls></div>
+          <p class="slcp-sp-hint">Inspect old files, export diagnostics, or clear conversations in this chat.</p>
+          <div class="slcp-sloth-button-row">
+            <button class="slcp-action-btn slcp-sp-danger-btn" id="slcp-sp-clear-sessions" style="flex:1">${I.trash}<span>Clear conversations in this chat</span></button>
+            <button class="slcp-action-btn" id="slcp-sp-cleanup-files" style="flex:1" title="Find and delete leftover empty Copilot session files in user/files"><i class="fa-solid fa-trash-can-arrow-up"></i><span>Clean Up Files</span></button>
+            <button class="slcp-action-btn" id="slcp-sp-download-debug" style="flex:1" title="Download full debug log as text file"><i class="fa-solid fa-bug"></i><span>Export debug log</span></button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══ QUICK PROMPTS TAB ══ -->
+      <div class="slcp-sp-tab-pane" id="slcp-sp-pane-appearance" style="display:none"></div>
+      <div class="slcp-sp-tab-pane" id="slcp-sp-pane-prompts" style="display:none">
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-layer-group"></i> Prompt Sets</div>
+          <p style="font-size:11px;color:var(--slcp-text-muted);margin:0 0 10px">Save a set of frequently used requests. Quick prompts insert text into the input box without sending it.</p>
+          <div id="slcp-sp-qp-set-manager"></div>
+        </div>
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-bolt"></i> Current Prompts</div>
+          <div id="slcp-sp-qp-container"></div>
+        </div>
+      </div>
+
+      <!-- ══ SESSION TAB ══ -->
+      <div class="slcp-sp-tab-pane" id="slcp-sp-pane-session" style="display:none">
+
+        <div class="slcp-sp-session-banner">
+          <span>${I.edit}</span>
+          <span>Only this Copilot conversation uses these overrides. Other conversations keep the common settings.</span>
+          <button class="slcp-sp-reset-all-btn" id="slcp-sp-reset-all-overrides">Restore common settings</button>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-plug"></i> Connection</div>
+          <p class="slcp-sp-hint slcp-group-intro">Choose the model Copilot uses to answer.</p>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="connectionSource">Connection Source</label>
+            <div class="slcp-sp-ov-wrap">
+              <select class="slcp-sp-select" id="slcp-sp-ov-conn-source">
+                <option value="default">Use Current API</option>
+                <option value="profile">Use Specific Profile</option>
+                <option value="custom">Custom Endpoint</option>
+              </select>
+              <button class="slcp-sp-ov-clear" data-ovkey="connectionSource" title="Clear override" disabled>↺</button>
+            </div>
+          </div>
+          <div class="slcp-sp-field" id="slcp-sp-ov-profile-group" style="display:none">
+            <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="connectionProfileId">Profile</label>
+            <div class="slcp-sp-ov-wrap">
+              <select class="slcp-sp-select" id="slcp-sp-ov-conn-profile">
+                <option value="">-- Select Profile --</option>
+              </select>
+              <button class="slcp-sp-ov-clear" data-ovkey="connectionProfileId" title="Clear override" disabled>↺</button>
+            </div>
+          </div>
+          <div id="slcp-sp-ov-custom-profile-group" style="display:none; margin-top:4px">
+            <div class="slcp-sp-field" style="margin-bottom:4px">
+              <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="customUrl">Endpoint URL</label>
+              <div class="slcp-sp-ov-wrap">
+                <input type="text" class="slcp-sp-input" id="slcp-sp-ov-custom-url" placeholder="Global default">
+                <button class="slcp-sp-ov-clear" data-ovkey="customUrl" title="Clear override" disabled>↺</button>
+              </div>
+            </div>
+            <div class="slcp-sp-field" style="margin-bottom:4px">
+              <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="customKey">API Key</label>
+              <div class="slcp-sp-ov-wrap">
+                <input type="password" class="slcp-sp-input" id="slcp-sp-ov-custom-key" placeholder="Global default">
+                <button class="slcp-sp-ov-clear" data-ovkey="customKey" title="Clear override" disabled>↺</button>
+              </div>
+            </div>
+            <div class="slcp-sp-field">
+              <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="customModel">Model Name</label>
+              <div class="slcp-sp-ov-wrap">
+                <input type="text" class="slcp-sp-input" id="slcp-sp-ov-custom-model" placeholder="Global default">
+                <button class="slcp-sp-ov-clear" data-ovkey="customModel" title="Clear override" disabled>↺</button>
+              </div>
+            </div>
+          </div>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="maxTokens">Max Tokens</label>
+            <div class="slcp-sp-ov-wrap">
+              <input type="number" class="slcp-sp-input" id="slcp-sp-ov-max-tokens" placeholder="Use global" min="64" max="32768">
+              <button class="slcp-sp-ov-clear" data-ovkey="maxTokens" title="Clear override" disabled>↺</button>
+            </div>
+          </div>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="forceStreaming">Streaming</label>
+            <div class="slcp-sp-ov-wrap">
+              <div style="display:flex;gap:4px;flex:1">
+                <button class="slcp-action-btn slcp-stream-btn slcp-ov-stream-btn" data-stream="auto" id="slcp-sp-ov-stream-auto">Auto</button>
+                <button class="slcp-action-btn slcp-stream-btn slcp-ov-stream-btn" data-stream="on" id="slcp-sp-ov-stream-on">Force On</button>
+                <button class="slcp-action-btn slcp-stream-btn slcp-ov-stream-btn" data-stream="off" id="slcp-sp-ov-stream-off">Force Off</button>
+              </div>
+              <button class="slcp-sp-ov-clear" data-ovkey="forceStreaming" title="Clear override" disabled>↺</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-box-archive"></i> AI reference material</div>
+          <p class="slcp-sp-hint slcp-group-intro">Choose which roleplay information Copilot receives.</p>
+          <div class="slcp-sp-ov-check-row">
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-include-persona"><span>Include User Persona</span></label>
+            <button class="slcp-sp-ov-clear" data-ovkey="includeUserPersonality" title="Clear override" disabled>↺</button>
+          </div>
+          <div class="slcp-sp-ov-check-row">
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-include-alt-swipes"><span>Include alternate swipes of last message</span></label>
+            <button class="slcp-sp-ov-clear" data-ovkey="includeAlternateSwipes" title="Clear override" disabled>↺</button>
+          </div>
+          <div class="slcp-sp-field" style="margin-top:8px">
+            <div class="slcp-sp-ov-check-row">
+              <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-context-ack-enabled"><span>Send a context acknowledgement</span></label>
+              <button type="button" class="slcp-sp-ov-clear" data-ovkey="contextAcknowledgementEnabled" title="Use global setting" aria-label="Use global acknowledgement toggle" disabled>↺</button>
+            </div>
+            <div class="slcp-sp-ov-label-row">
+              <label class="slcp-sp-ov-label slcp-sp-label" for="slcp-sp-ov-context-ack-text" data-ovkey="contextAcknowledgementText">Acknowledgement text</label>
+              <button type="button" class="slcp-sp-ov-clear" data-ovkey="contextAcknowledgementText" title="Use global text" aria-label="Use global acknowledgement text" disabled>↺</button>
+            </div>
+            <textarea class="slcp-sp-textarea" id="slcp-sp-ov-context-ack-text" rows="2" aria-describedby="slcp-sp-ov-context-ack-hint"></textarea>
+            <div class="slcp-sp-hint" id="slcp-sp-ov-context-ack-hint">A blank override omits the acknowledgement for this session. Use the reset arrow to restore the global text.</div>
+          </div>
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)">
+            <div class="slcp-sp-label" style="margin-bottom:5px">Character fields <span class="slcp-sp-hint">(override global)</span></div>
+            <div class="slcp-sp-ov-check-row">
+              <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-ce-tags"><span>Tags</span></label>
+              <button class="slcp-sp-ov-clear" data-ovkey="charField_tags" title="Clear override" disabled>↺</button>
+            </div>
+            <div class="slcp-sp-ov-check-row">
+              <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-ce-description"><span>Description</span></label>
+              <button class="slcp-sp-ov-clear" data-ovkey="charField_description" title="Clear override" disabled>↺</button>
+            </div>
+            <div class="slcp-sp-ov-check-row">
+              <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-ce-personality"><span>Personality</span></label>
+              <button class="slcp-sp-ov-clear" data-ovkey="charField_personality" title="Clear override" disabled>↺</button>
+            </div>
+            <div class="slcp-sp-ov-check-row">
+              <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-ce-scenario"><span>Scenario</span></label>
+              <button class="slcp-sp-ov-clear" data-ovkey="charField_scenario" title="Clear override" disabled>↺</button>
+            </div>
+            <div class="slcp-sp-ov-check-row">
+              <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-ce-first-mes"><span>First Message</span></label>
+              <button class="slcp-sp-ov-clear" data-ovkey="charField_first_mes" title="Clear override" disabled>↺</button>
+            </div>
+            <div class="slcp-sp-ov-check-row">
+              <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-ce-mes-example"><span>Example Dialogue</span></label>
+              <button class="slcp-sp-ov-clear" data-ovkey="charField_mes_example" title="Clear override" disabled>↺</button>
+            </div>
+            <div class="slcp-sp-ov-check-row">
+              <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-ce-authors-note"><span>Author's Note</span></label>
+              <button class="slcp-sp-ov-clear" data-ovkey="charField_authors_note" title="Clear override" disabled>↺</button>
+            </div>
+            <div class="slcp-sp-ov-check-row">
+              <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-ce-creator-notes"><span>Creator's Notes</span></label>
+              <button class="slcp-sp-ov-clear" data-ovkey="charField_creator_notes" title="Clear override" aria-label="Use global Creator's Notes setting" disabled>↺</button>
+            </div>
+            <div class="slcp-sp-ov-check-row">
+              <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-ce-system-prompt"><span>Main Prompt Override</span></label>
+              <button class="slcp-sp-ov-clear" data-ovkey="charField_system_prompt" title="Clear override" disabled>↺</button>
+            </div>
+            <div class="slcp-sp-ov-check-row">
+              <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-ce-post-history"><span>Post-History Instructions</span></label>
+              <button class="slcp-sp-ov-clear" data-ovkey="charField_post_history_instructions" title="Clear override" disabled>↺</button>
+            </div>
+            <div class="slcp-sp-ov-check-row">
+              <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-ce-alt-greetings"><span>Alternate Greetings</span></label>
+              <button class="slcp-sp-ov-clear" data-ovkey="charField_alternate_greetings" title="Clear override" disabled>↺</button>
+            </div>
+            <div id="slcp-sp-ov-ce-alt-greetings-picker" style="display:none;margin-top:4px;padding-left:14px"></div>
+
+            <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);display:flex;flex-direction:column;gap:5px">
+              <div class="slcp-sp-label" style="margin-bottom:2px">Third-party Extension Support</div>
+              <div class="slcp-sp-ov-check-row">
+                <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-apply-regex"><span>Apply Regex to context</span></label>
+                <button class="slcp-sp-ov-clear" data-ovkey="applyRegexToContext" title="Clear override" disabled>↺</button>
+              </div>
+            </div>
+        </div>
+          <div class="slcp-sp-field" style="margin-top:8px">
+            <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="contextDepth">Main Chat Depth</label>
+            <div class="slcp-sp-ov-wrap">
+              <input type="range" class="slcp-slider" id="slcp-sp-ov-depth-slider" min="0" max="100" style="flex:1">
+              <span class="slcp-depth-val" id="slcp-sp-ov-depth-val" style="cursor:default">15</span>
+              <button class="slcp-sp-ov-clear" data-ovkey="contextDepth" title="Clear override" disabled>↺</button>
+            </div>
+          </div>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="localHistoryLimit">History Limit</label>
+            <div class="slcp-sp-ov-wrap">
+              <input type="number" class="slcp-sp-input" id="slcp-sp-ov-history-limit" placeholder="Use global" min="1" max="500">
+              <button class="slcp-sp-ov-clear" data-ovkey="localHistoryLimit" title="Clear override" disabled>↺</button>
+            </div>
+          </div>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="reasoningTrimStrings">Reasoning Trim</label>
+            <div class="slcp-sp-ov-wrap slcp-sp-ov-wrap-col">
+              <textarea class="slcp-sp-textarea" id="slcp-sp-ov-reasoning-trim" rows="2" placeholder="Use global"></textarea>
+              <button class="slcp-sp-ov-clear" data-ovkey="reasoningTrimStrings" title="Clear override" disabled>↺</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-message"></i> System Prompt</div>
+          <div class="slcp-sp-ov-label-row">
+            <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="systemPrompt">Prompt</label>
+            <button class="slcp-sp-ov-clear" data-ovkey="systemPrompt" title="Clear override" disabled>↺</button>
+          </div>
+          <div style="margin-bottom:8px">
+            <div class="slcp-sp-label" style="margin-bottom:5px">Presets</div>
+            <div id="slcp-sp-prompt-preset-manager"></div>
+          </div>
+          <textarea class="slcp-sp-textarea slcp-sp-textarea-lg" id="slcp-sp-ov-sysprompt" placeholder="Using global system prompt…"></textarea>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-user-pen"></i> AI Edits (Prompts)</div>
+
+          <!-- Char Edit -->
+          <div class="slcp-sp-ov-check-row">
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-char-edit-enabled"><span>Character AI Edits</span></label>
+            <button class="slcp-sp-ov-clear" data-ovkey="charEditAIEnabled" title="Clear override" disabled>↺</button>
+          </div>
+          <div class="slcp-sp-ov-label-row" style="margin-top:4px">
+            <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="charEditPrompt">Char Edit Prompt</label>
+            <button class="slcp-sp-ov-clear" data-ovkey="charEditPrompt" title="Clear override" disabled>↺</button>
+          </div>
+          <div style="margin-bottom:8px">
+            <div id="slcp-sp-ov-char-preset-manager"></div>
+          </div>
+          <textarea class="slcp-sp-textarea" id="slcp-sp-ov-char-edit-prompt" rows="3" placeholder="Use global..."></textarea>
+
+          <div style="height:1px;background:rgba(255,255,255,0.06);margin:8px 0"></div>
+
+          <!-- LB Edit -->
+          <div class="slcp-sp-ov-check-row">
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-lb-ai-enabled"><span>Lorebook AI Edits</span></label>
+            <button class="slcp-sp-ov-clear" data-ovkey="lorebookAIManageEnabled" title="Clear override" disabled>↺</button>
+          </div>
+          <div class="slcp-sp-ov-check-row">
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-lb-auto-kw"><span>Auto-Keywords</span></label>
+            <button class="slcp-sp-ov-clear" data-ovkey="lorebookAutoKeyword" title="Clear override" disabled>↺</button>
+          </div>
+          <div class="slcp-sp-ov-label-row" style="margin-top:4px">
+            <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="lorebookManagePrompt">Lorebook Edit Prompt</label>
+            <button class="slcp-sp-ov-clear" data-ovkey="lorebookManagePrompt" title="Clear override" disabled>↺</button>
+          </div>
+          <div style="margin-bottom:8px">
+            <div id="slcp-sp-ov-lb-preset-manager"></div>
+          </div>
+          <textarea class="slcp-sp-textarea" id="slcp-sp-ov-lb-manage-prompt" rows="3" placeholder="Use global..."></textarea>
+
+          <div style="height:1px;background:rgba(255,255,255,0.06);margin:8px 0"></div>
+
+          <!-- Chat Edit -->
+          <div class="slcp-sp-ov-check-row">
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-chat-edit-enabled"><span>Chat Message AI Edits</span></label>
+            <button class="slcp-sp-ov-clear" data-ovkey="chatEditAIEnabled" title="Clear override" disabled>↺</button>
+          </div>
+          <div class="slcp-sp-ov-label-row" style="margin-top:4px">
+            <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="chatEditPrompt">Chat Edit Prompt</label>
+            <button class="slcp-sp-ov-clear" data-ovkey="chatEditPrompt" title="Clear override" disabled>↺</button>
+          </div>
+          <div style="margin-bottom:8px">
+            <div id="slcp-sp-ov-chat-preset-manager"></div>
+          </div>
+          <textarea class="slcp-sp-textarea" id="slcp-sp-ov-chat-edit-prompt" rows="3" placeholder="Use global..."></textarea>
+        </div>
+
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-layer-group"></i> Preset reading and editing</div>
+          <div class="slcp-sp-ov-check-row">
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-import-default"><span>Include SillyTavern preset prompts in Copilot context</span></label>
+            <button class="slcp-sp-ov-clear" data-ovkey="includeSystemPrompt" title="Clear override" disabled>↺</button>
+          </div>
+          <div class="slcp-sp-ov-check-row">
+            <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-ov-native-proposals"><span>Enable AI prompt editing</span></label>
+            <button class="slcp-sp-ov-clear" data-ovkey="nativePromptProposals" title="Clear override" disabled>↺</button>
+          </div>
+          <div class="slcp-sp-ov-label-row" style="margin-top:4px">
+            <label class="slcp-sp-ov-label slcp-sp-label" data-ovkey="promptProposalGuidance" for="slcp-sp-ov-proposal-guidance">Prompt editing instructions</label>
+            <button class="slcp-sp-ov-clear" data-ovkey="promptProposalGuidance" title="Clear override" disabled>↺</button>
+          </div>
+          <div id="slcp-sp-ov-prompt-edit-preset-manager" style="margin-bottom:8px"></div>
+          <textarea class="slcp-sp-textarea" id="slcp-sp-ov-proposal-guidance" rows="4" placeholder="Use global..."></textarea>
+          <div style="margin-top:8px">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ══ STATS TAB ══ -->
+      <div class="slcp-sp-tab-pane" id="slcp-sp-pane-stats" style="display:none">
+        <div id="slcp-sp-stats-container"></div>
+      </div>
+
+      <!-- ══ MEMORY TAB ══ -->
+      <div class="slcp-sp-tab-pane" id="slcp-sp-pane-memory" style="display:none">
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-brain"></i> Memory Settings</div>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-memory-enabled"><span>Enable persistent memory<small class="slcp-option-note">Save selected facts for later conversations. This is separate from the roleplay lorebook.</small></span></label>
+<p class="slcp-purpose-status" id="slcp-memory-paused" hidden>Automatic memory is off. Stored memories are retained and can still be managed.</p>
+          <fieldset class="slcp-purpose-dependent" id="slcp-memory-dependent">
+<label class="slcp-sp-check"><input id="slcp-sp-memory-approval" type="checkbox"><span>Require Memory Approval<small class="slcp-option-note">Review AI-proposed memory changes before saving them.</small></span></label>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-memory-inject"><span>Inject memory into AI context<small class="slcp-option-note">Include relevant stored memories in each request when memory is enabled.</small></span></label>
+          <label class="slcp-sp-check" style="margin-top:4px"><input type="checkbox" id="slcp-sp-memory-notify"><span>Show toast notification when memory is saved</span></label>
+
+          <details class="slcp-sloth-detail slcp-advanced-prompt"><summary>Advanced prompt instructions</summary>
+          <div class="slcp-sp-field" style="margin-top:8px; border-top:1px solid rgba(255,255,255,.06); padding-top:8px">
+            <label class="slcp-sp-label">Memory AI Prompt <span class="slcp-sp-hint">macros: &#123;&#123;memory_format&#125;&#125;, &#123;&#123;current_memories&#125;&#125;</span></label>
+            <textarea class="slcp-sp-textarea" id="slcp-sp-memory-prompt" rows="5" style="font-family:monospace;font-size:11px"></textarea>
+            <button class="slcp-action-btn" id="slcp-sp-reset-memory-prompt" style="margin-top:4px">${I.refresh}<span>Reset</span></button>
+          </div>
+          </details>
+          </fieldset>
+        </div>
+        <div class="slcp-sp-group" id="slcp-sp-memory-list-group">
+          <div class="slcp-sp-group-title" style="justify-content:space-between">
+            <span><i class="fa-solid fa-list"></i> Stored Memories</span>
+            <button class="slcp-action-btn" id="slcp-sp-memory-add-btn" style="padding:2px 8px">${I.plus}<span>Add</span></button>
+          </div>
+          <div id="slcp-sp-memory-list" style="display:flex;flex-direction:column;gap:6px"></div>
+          <div id="slcp-sp-memory-empty" class="slcp-purpose-empty">No memories stored yet.<br><span >Add a memory yourself, or enable automatic memory.</span></div>
+        </div>
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title" style="color:var(--slcp-danger)"><i class="fa-solid fa-triangle-exclamation"></i> Delete stored memories</div>
+          <button class="slcp-action-btn slcp-sp-danger-btn" id="slcp-sp-memory-clear-all">${I.trash}<span>Clear All Memories</span></button>
+        </div>
+      </div>
+
+      <!-- ══ TOOLS TAB ══ -->
+      <div class="slcp-sp-tab-pane" id="slcp-sp-pane-tools" style="display:none">
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-screwdriver-wrench"></i> Tool Calls</div>
+          <label class="slcp-sp-check"><input type="checkbox" id="slcp-sp-tools-enabled"><span>Enable tool calls for Copilot<small class="slcp-option-note">Let Copilot look up missing information through the enabled tools. Turning this off keeps your individual tool choices.</small></span></label>
+          <p class="slcp-purpose-status" id="slcp-tools-paused" hidden>Tools are off. Your choices are retained; turn tools on to edit them.</p>
+          <fieldset class="slcp-purpose-dependent" id="slcp-tools-dependent">
+<div class="slcp-sp-field" style="margin-top:8px">
+            <label class="slcp-sp-label">Maximum lookup rounds</label>
+            <p class="slcp-sp-hint">Maximum extra lookup rounds for one answer. Several lookups can share one round. Repeated lookups are skipped.</p>
+            <input type="number" class="slcp-sp-input" id="slcp-sp-tools-max-rounds" min="1" max="10" placeholder="3" style="width:64px">
+          </div>
+          <details class="slcp-sloth-detail slcp-advanced-prompt"><summary>Advanced prompt instructions</summary>
+          <div class="slcp-sp-field">
+            <label class="slcp-sp-label">Tools System Prompt <span class="slcp-sp-hint">macros: &#123;&#123;tools_list&#125;&#125;, &#123;&#123;tool_call_format&#125;&#125;</span></label>
+            <textarea id="slcp-sp-tools-prompt" class="slcp-sp-textarea slcp-sp-textarea-lg" placeholder="Instructions for using tools..."></textarea>
+            <button id="slcp-sp-tools-reset" class="slcp-action-btn" style="margin-top:6px; align-self:flex-start"><i class="fa-solid fa-arrow-rotate-left"></i> Reset to Default</button>
+          </div>
+          </details>
+          </fieldset>
+        </div>
+        <div class="slcp-sp-group">
+          <div class="slcp-sp-group-title"><i class="fa-solid fa-toolbox"></i> Available Tools</div>
+          <div id="slcp-sp-tools-list"></div>
+        </div>
+      </div>
+
+
+      <div class="slcp-sp-tab-pane" id="slcp-sp-pane-about" style="display:none">
+        <section class="slcp-about-simple">
+          <div class="slcp-about-heading"><h2>Copilot</h2><span id="slcp-about-version">v3.0.0</span></div>
+          <p>A separate AI assistant for discussing roleplay, reviewing information, and editing SillyTavern data.</p>
+          <div class="slcp-about-credits">
+            <div><strong>Original project</strong><span>QQ-Corporation / Supker</span></div>
+            <div><strong>Fork</strong><span>AmbasaS2</span></div>
+            <div><strong>License</strong><span>AGPL-3.0</span></div>
+          </div>
+          <div class="slcp-about-actions">
+            <a class="slcp-action-btn" href="https://github.com/AmbasaS2/ST-Copilot" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i><span>Fork repository</span></a>
+            <a class="slcp-action-btn" href="https://github.com/Supker/ST-Copilot" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i><span>Original repository</span></a>
+            <a class="slcp-action-btn" href="https://boosty.to/quren/donate" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-heart" aria-hidden="true"></i><span>Support the original creator</span></a>
+            <button type="button" class="slcp-action-btn" id="slcp-about-changelog-btn"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span>What's New</span></button>
+            <button type="button" class="slcp-action-btn slcp-start-tutorial"><i class="fa-solid fa-compass" aria-hidden="true"></i><span>Start tutorial</span></button>
+          </div>
+        </section>
+      </div>
+
+    </div>
+
+    <div class="slcp-sp-footer">
+      <span class="slcp-sp-footer-info" id="slcp-sp-footer-info"></span>
+    </div>
+
+  </div>
+</div>
