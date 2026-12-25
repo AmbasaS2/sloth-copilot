@@ -36,7 +36,7 @@ const fixture = "(" + (async function fixtureMain(){
  await until(()=>initialized,'extension initialization');await pause(250);
  const s=ctx.extensionSettings.sloth_copilot;
  const wandEntries=[...document.querySelectorAll('#extensionsMenu > .list-group-item')];
- check(wandEntries.length===1&&wandEntries[0].id==='slcp-wand-btn'&&wandEntries[0].textContent.trim()==='Copilot','duplicate or non-native Copilot wand menu entry');
+ check(wandEntries.length===1&&wandEntries[0].id==='slcp-wand-btn'&&wandEntries[0].textContent.trim()==='ST Copilot (Sloth)','duplicate or non-native Copilot wand menu entry');
  check(wandEntries[0].querySelector('.fa-robot.extensionsMenuExtensionButton')&&!wandEntries[0].matches('button'),'wand entry should use native menu markup');
  check(!document.getElementById('slcp-palette-global'),'duplicate search command in host menu');
  check([...document.querySelectorAll('#slcp-menu-panel .slcp-menu-label')].some(n=>n.textContent.trim()==='검색 및 명령'),'internal search command lost');
@@ -53,7 +53,7 @@ const fixture = "(" + (async function fixtureMain(){
  document.getElementById('slcp-wand-btn').click();await app.ensureCopilotChat();await pause(450);
  check(document.getElementById('slcp-window').style.display==='flex','window failed to open');
  const native=document.querySelector('.sloth-copilot-settings');
- check(native.querySelector(':scope > .inline-drawer > .inline-drawer-header b').textContent==='Copilot','native name translated');
+ check(native.querySelector(':scope > .inline-drawer > .inline-drawer-header b').textContent==='ST Copilot (Sloth)','native name translated');
  check(document.querySelector('#slcp-window .slcp-title').title==='Copilot','window branding translated');
  check(native.querySelectorAll('input,select,textarea,button').length===3,'extension settings duplicate editor remains');
  const nativeContent=native.querySelector('.inline-drawer-content'); nativeContent.style.display='block';
@@ -544,10 +544,10 @@ const server=http.createServer(async(req,res)=>{
    const output=counts.models===1?block([stats,stats,recent]):counts.models===2?block([stats]):counts.models===3?'Mock final answer. '+block([stats]):'Mock conversational answer.';
    return send({choices:[{message:{content:output},finish_reason:'stop'}]});
  }
- if(p==='/api/files/verify'){counts.verify++;const b=await body();return send(Object.fromEntries(b.urls.filter(u=>!u.endsWith('/sloth_copilot_sess_proxy-unknown-first-use.json')).map(u=>[u,files.has(u.split('/').at(-1))])))}
+ if(p==='/api/files/verify'){counts.verify++;const b=await body();return send(Object.fromEntries(b.urls.filter(u=>!u.endsWith('/copilot_sess_proxy-unknown-first-use.json')).map(u=>[u,files.has(u.split('/').at(-1))])))}
  if(p==='/api/files/upload'){counts.upload++;const b=await body();files.set(b.name,JSON.parse(Buffer.from(b.data,'base64').toString()));return send({path:'/user/files/'+b.name})}
  if(p==='/api/files/delete'){counts.delete++;const b=await body();files.delete(b.path.split('/').at(-1));return send({ok:true})}
- if(p.startsWith('/user/files/')){counts.read++;const name=decodeURIComponent(p.split('/').at(-1));if(name==='sloth_copilot_sess_proxy-first-use.json'||name==='sloth_copilot_sess_proxy_linked.json'||name==='sloth_copilot_sess_proxy-unknown-first-use.json')return send('<html>Not found</html>',403,'text/html');const value=files.get(name);return send(value||{},value?200:404)}
+ if(p.startsWith('/user/files/')){counts.read++;const name=decodeURIComponent(p.split('/').at(-1));if(name==='copilot_sess_proxy-first-use.json'||name==='sloth_copilot_sess_proxy_linked.json'||name==='copilot_sess_proxy-unknown-first-use.json')return send('<html>Not found</html>',403,'text/html');const value=files.get(name);return send(value||{},value?200:404)}
  if(p.startsWith(prefix)){
  const file=path.resolve(root,decodeURIComponent(p.slice(prefix.length)));
  if(file.startsWith(root+path.sep)&&fs.existsSync(file)&&fs.statSync(file).isFile()){
